@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevConnect</title>
+
+    <style>
+
+        body {
+            margin: 0;
+            background-color: rgb(245,248,252);
+            font-family: Arial, sans-serif;
+        }
+
+        #box-1 {
+            background-color: rgb(130,52,70);
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+            padding: 15px 25px;
+
+            position: sticky;
+            top: 0;
+            z-index: 1;
+        }
+
+       
+        .username {
+            font-size: 15px;
+            font-weight: normal;
+            margin-left: 900px;
+        }
+
+        .parent {
+            position: relative;
+        }
+
+        
+        .box {
+            background-color: white;
+            width: 350px;
+            padding: 15px;
+            margin: 30px auto;
+            border-radius: 8px;
+            box-shadow: 2px 2px 8px lightgray;
+            position: relative;
+        }
+
+        
+        .tag {
+            position: absolute;
+            top: -10px;
+            right: 15px;
+
+            background-color: pink;
+            color: brown;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .name {
+            font-weight: bold;
+        }
+
+        .user {
+            color: gray;
+            font-size: 13px;
+        }
+
+        .post {
+            margin-top: 10px;
+        }
+
+       
+        .new-post {
+            position: fixed;
+            right: 25px;
+            bottom: 25px;
+
+            background-color: rgb(130,52,70);
+            color: white;
+
+            padding: 15px 25px;
+            border-radius: 70px;
+
+            font-size: 16px;
+            font-weight: bold;
+
+            box-shadow: 2px 2px 10px gray;
+            
+        }
+
+        .new-post:hover {
+            background-color: rgb(240, 92, 126);
+        }
+
+    </style>
+</head>
+
+<body>
+
+   
+    <div id="box-1">
+        DevConnect
+        <span class="username">@ankita_singh</span>
+    </div>
+
+
+    <div class="parent">
+
+        
+        <div id="box-2" class="box">
+
+            <div class="tag">Verified Author</div>
+
+            <div class="name">Alex Rivera</div>
+
+            <div class="user"> @alex_tech · 2h ago </div>
+
+            <div class="post">just deployed our node.js microservice to production</div>
+
+        </div>
+
+
+        
+        <div id="box-3" class="box">
+
+            <div class="tag">Trending</div>
+
+            <div class="name">Tech Careers India</div>
+
+            <div class="user">
+                @tech_jobs · 5h ago
+            </div>
+
+            <div class="post">
+                top skills hiring managers are looking for in 2026: 
+            </div>
+
+        </div>
+
+
+        
+        <div id="box-4" class="box">
+
+            <div class="name">frontend daily</div>
+
+            <div class="user"> @frontend_tips · 1d ago</div>
+
+            <div class="post">
+                remember : position:absolute looks for the neerest parent with position
+            </div>
+
+        </div>
+
+
+
+    </div>
+
+
+    
+    <div class="new-post">
+        + New Post
+    </div>
+
+</body>
+</html>
