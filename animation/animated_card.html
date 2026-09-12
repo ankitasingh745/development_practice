@@ -20,9 +20,6 @@ body{
     position:relative;
 }
 
-
-/* BOOKING CONFIRMED */
-
 .booking-tag{
     position:absolute;
     top:20px;
@@ -60,9 +57,6 @@ body{
     }
 }
 
-
-/* CARD CONTAINER */
-
 .card-container{
     display:flex;
     justify-content:center;
@@ -72,11 +66,9 @@ body{
     padding:70px 40px 20px;
 }
 
-
-/* MOVIE CARD */
-
 .movie-card{
     width:230px;
+    height:405px;
     background:white;
     border:1px solid #ddd;
     border-radius:16px;
@@ -90,16 +82,10 @@ body{
     transition:.3s ease;
 }
 
-
-/* CARD HOVER */
-
 .movie-card:hover{
     transform:translateY(-10px) scale(1.04);
     box-shadow:0 12px 24px rgba(0,0,0,.25);
 }
-
-
-/* IMAGE */
 
 .movie-image{
     position:relative;
@@ -115,35 +101,9 @@ body{
     transition:transform .4s ease;
 }
 
-
-/* IMAGE ZOOM */
-
 .movie-card:hover .movie-image img{
     transform:scale(1.12);
 }
-
-
-/* PROMOTED TAG */
-
-.promoted-tag{
-    position:absolute;
-    top:10px;
-    left:12px;
-
-    background:#6d28d9;
-    color:white;
-
-    padding:5px 10px;
-    border-radius:20px;
-
-    font-size:12px;
-    font-weight:bold;
-
-    z-index:1;
-}
-
-
-/* MOVIE INFO */
 
 .movie-info{
     padding:14px;
@@ -153,6 +113,11 @@ body{
     font-size:16px;
     font-weight:bold;
     margin-bottom:6px;
+
+    display:-webkit-box;
+    -webkit-line-clamp:2;
+    -webkit-box-orient:vertical;
+    overflow:hidden;
 }
 
 .movie-details{
@@ -161,8 +126,10 @@ body{
     margin-bottom:14px;
 }
 
-
-/* BOOK BUTTON */
+.rating{
+    color:#f59e0b;
+    font-weight:bold;
+}
 
 .book-btn{
     width:70%;
@@ -182,16 +149,10 @@ body{
     transition:.25s ease;
 }
 
-
-/* BUTTON HOVER */
-
 .book-btn:hover{
     background:#222;
     transform:scale(1.1);
 }
-
-
-/* CARD ANIMATION */
 
 @keyframes showCard{
 
@@ -206,9 +167,6 @@ body{
     }
 
 }
-
-
-/* CARD DELAYS */
 
 .movie-card:nth-child(1){
     animation-delay:.2s;
@@ -249,289 +207,203 @@ body{
 </style>
 </head>
 
-
 <body>
-
-
-<!-- BOOKING CONFIRMED -->
 
 <div class="booking-tag">
     Booking Confirmed ✓
 </div>
 
-
-<!-- ALL CARDS -->
-
 <div class="card-container">
 
-
-    <!-- 1. HANUMAN ANSH -->
-
     <div class="movie-card">
-
         <div class="movie-image">
-
             <img src="https://cdn.district.in/movies-assets/images/cinema/Hanuman-Ansh-3199a900-6975-11f1-a51b-91d242246b61.jpg">
-
         </div>
 
         <div class="movie-info">
-
             <div class="movie-title">
                 Hanuman Ansh
             </div>
 
             <div class="movie-details">
-                U | Hindi
+                U | Hindi <span class="rating">⭐ 4.5</span>
             </div>
 
             <button class="book-btn">
                 Book Now
             </button>
-
         </div>
-
     </div>
 
 
-    <!-- 2. MIRZAPUR -->
-
     <div class="movie-card">
-
         <div class="movie-image">
-
-            <span class="promoted-tag">
-                Promoted
-            </span>
-
             <img src="https://cdn.district.in/movies-assets/images/cinema/_Poster-d0d78f60-961a-11f1-8483-eb84b060bac3.jpg">
-
         </div>
 
         <div class="movie-info">
-
             <div class="movie-title">
                 Mirzapur: The Movie
             </div>
 
             <div class="movie-details">
-                A | Hindi
+                A | Hindi <span class="rating">⭐ 4.3</span>
             </div>
 
             <button class="book-btn">
                 Book Now
             </button>
-
         </div>
-
     </div>
 
 
-    <!-- 3. TOXIC -->
-
     <div class="movie-card">
-
         <div class="movie-image">
-
             <img src="https://cdn.district.in/movies-assets/images/cinema/toxiv%3Dc-8340c900-9c6f-11f1-97d4-73a32236137e.jpg">
-
         </div>
 
         <div class="movie-info">
-
             <div class="movie-title">
                 Toxic: A Fairy Tale for Grown-ups
             </div>
 
             <div class="movie-details">
-                A | Hindi and 1 more
+                A | Hindi and 1 more <span class="rating">⭐ 4.2</span>
             </div>
 
             <button class="book-btn">
                 Book Now
             </button>
-
         </div>
-
     </div>
 
 
-    <!-- 4. AWARAPAN 2 -->
-
     <div class="movie-card">
-
         <div class="movie-image">
-
             <img src="https://cdn.district.in/movies-assets/images/cinema/AW_Poster-18591030-9548-11f1-b29d-8985d3d6c644.jpg">
-
         </div>
 
         <div class="movie-info">
-
             <div class="movie-title">
                 Awarapan 2
             </div>
 
             <div class="movie-details">
-                UA16+ | Hindi
+                UA16+ | Hindi <span class="rating">⭐ 4.4</span>
             </div>
 
             <button class="book-btn">
                 Book Now
             </button>
-
         </div>
-
     </div>
 
 
-    <!-- 5. SMASH -->
-
     <div class="movie-card">
-
         <div class="movie-image">
-
             <img src="https://cdn.district.in/events/cd-media/image/upload/v1772022739/empkmn8zlqpfo1xvc2ex.png">
-
         </div>
 
         <div class="movie-info">
-
             <div class="movie-title">
                 Smash | Aria Mall - Gurugram
             </div>
 
             <div class="movie-details">
-                ₹300 onwards
+                ₹300 onwards <span class="rating">⭐ 4.5</span>
             </div>
 
             <button class="book-btn">
                 Book Now
             </button>
-
         </div>
-
     </div>
 
 
-    <!-- 6. ISKATE -->
-
     <div class="movie-card">
-
         <div class="movie-image">
-
             <img src="https://cdn.district.in/events/cd-media/image/upload/v1769688166/utjl99stlcisbhb3zfxt.png">
-
         </div>
 
         <div class="movie-info">
-
             <div class="movie-title">
                 Iskate by Roseate
             </div>
 
             <div class="movie-details">
-                ₹200 onwards
+                ₹200 onwards <span class="rating">⭐ 4.3</span>
             </div>
 
             <button class="book-btn">
                 Book Now
             </button>
-
         </div>
-
     </div>
 
 
-    <!-- 7. THE GAME PALACIO -->
-
     <div class="movie-card">
-
         <div class="movie-image">
-
             <img src="https://cdn.district.in/events/cd-media/image/upload/v1762156768/da4rngxll673gjcyudzy.jpg">
-
         </div>
 
         <div class="movie-info">
-
             <div class="movie-title">
                 The Game Palacio
             </div>
 
             <div class="movie-details">
-                ₹200 onwards
+                ₹200 onwards <span class="rating">⭐ 4.6</span>
             </div>
 
             <button class="book-btn">
                 Book Now
             </button>
-
         </div>
-
     </div>
 
 
-    <!-- 8. F9 GO KARTING -->
-
     <div class="movie-card">
-
         <div class="movie-image">
-
             <img src="https://cdn.district.in/events/cd-media/image/upload/v1771999200/t1xf8f9ciyzvemtxk4xl.png">
-
         </div>
 
         <div class="movie-info">
-
             <div class="movie-title">
                 F9 Go Karting
             </div>
 
             <div class="movie-details">
-                ₹250 onwards
+                ₹250 onwards <span class="rating">⭐ 4.4</span>
             </div>
 
             <button class="book-btn">
                 Book Now
             </button>
-
         </div>
-
     </div>
 
 
-    <!-- 9. TIMEZONE -->
-
     <div class="movie-card">
-
         <div class="movie-image">
-
             <img src="https://cdn.district.in/events/cd-media/image/upload/v1776419000/g2baaf1hpd6uh5pimjos.jpg">
-
         </div>
 
         <div class="movie-info">
-
             <div class="movie-title">
                 Timezone
             </div>
 
             <div class="movie-details">
-                ₹250 onwards
+                ₹250 onwards <span class="rating">⭐ 4.5</span>
             </div>
 
             <button class="book-btn">
                 Book Now
             </button>
-
         </div>
-
     </div>
 
-
 </div>
-
 
 </body>
 </html>
