@@ -1,0 +1,800 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>District Movies</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    background:#f5f7fb;
+}
+
+.navbar{
+    height:87px;
+    width:100%;
+    background:white;
+    display:flex;
+    align-items:center;
+    padding:0 22px;
+    border-bottom:1px solid #eeeeee;
+    animation:navbarSlide .7s ease;
+    position:relative;
+    z-index:10;
+}
+
+.logo{
+    width:124px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    animation:logoAnimation .8s ease;
+}
+
+.logo-name{
+    font-size:32px;
+    font-weight:900;
+    letter-spacing:-2px;
+    line-height:28px;
+    color:#111820;
+    transition:.3s ease;
+}
+
+.logo-text{
+    font-size:8px;
+    font-weight:bold;
+    letter-spacing:2px;
+    margin-left:35px;
+    margin-top:4px;
+    color:#111820;
+}
+
+.logo:hover .logo-name{
+    transform:scale(1.05);
+}
+
+.location{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    width:205px;
+    cursor:pointer;
+    transition:.3s ease;
+}
+
+.location:hover{
+    transform:translateY(-2px);
+}
+
+.location-icon{
+    font-size:25px;
+    color:#6246e5;
+    transition:.3s ease;
+}
+
+.location:hover .location-icon{
+    transform:scale(1.2) rotate(-10deg);
+}
+
+.location-details{
+    display:flex;
+    flex-direction:column;
+}
+
+.city{
+    font-size:16px;
+    font-weight:bold;
+    color:#202020;
+}
+
+.state{
+    font-size:13px;
+    color:#666;
+    margin-top:2px;
+}
+
+.nav-links{
+    display:flex;
+    align-items:center;
+    gap:5px;
+    flex:1;
+}
+
+.nav-links a{
+    position:relative;
+    text-decoration:none;
+    color:#222;
+    font-size:14px;
+    font-weight:500;
+    padding:11px 17px;
+    border-radius:25px;
+    white-space:nowrap;
+    transition:.3s ease;
+}
+
+.nav-links a:hover{
+    color:#6246e5;
+    background:#f5f1ff;
+    transform:translateY(-2px);
+}
+
+.nav-links .active{
+    background:#eee8ff;
+    color:#351c75;
+    font-weight:600;
+}
+
+.nav-links .active:hover{
+    background:#e4dcff;
+    transform:scale(1.05);
+}
+
+.search{
+    width:45px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    margin-left:5px;
+    cursor:pointer;
+}
+
+.search-icon{
+    width:19px;
+    height:19px;
+    border:2px solid #6246e5;
+    border-radius:50%;
+    position:relative;
+    transition:.3s ease;
+}
+
+.search-icon::after{
+    content:"";
+    position:absolute;
+    width:8px;
+    height:2px;
+    background:#6246e5;
+    right:-6px;
+    bottom:-3px;
+    transform:rotate(45deg);
+}
+
+.search:hover .search-icon{
+    transform:scale(1.2) rotate(15deg);
+}
+
+.profile{
+    width:44px;
+    height:44px;
+    border-radius:50%;
+    background:#dfe1e6;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    margin-left:8px;
+    cursor:pointer;
+    transition:.3s ease;
+}
+
+.profile:hover{
+    transform:scale(1.1);
+    background:#cfd1d8;
+}
+
+.profile-icon{
+    width:17px;
+    height:17px;
+    border:1.5px solid white;
+    border-radius:50%;
+    position:relative;
+}
+
+.profile-icon::before{
+    content:"";
+    position:absolute;
+    width:5px;
+    height:5px;
+    border:1px solid white;
+    border-radius:50%;
+    top:2px;
+    left:4px;
+}
+
+.profile-icon::after{
+    content:"";
+    position:absolute;
+    width:9px;
+    height:5px;
+    border:1px solid white;
+    border-radius:8px 8px 0 0;
+    bottom:1px;
+    left:2px;
+}
+
+@keyframes navbarSlide{
+
+    from{
+        opacity:0;
+        transform:translateY(-30px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+@keyframes logoAnimation{
+
+    from{
+        opacity:0;
+        transform:translateX(-30px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateX(0);
+    }
+
+}
+
+.booking-tag{
+    position:absolute;
+    top:107px;
+    right:20px;
+    background:#16a34a;
+    color:white;
+    padding:10px 22px;
+    border-radius:8px;
+    font-size:14px;
+    font-weight:bold;
+    box-shadow:0 4px 10px rgba(0,0,0,.2);
+    animation:bookingEnter 1s ease-out forwards;
+}
+
+@keyframes bookingEnter{
+
+    0%{
+        transform:translateX(80px) scale(.9);
+        opacity:0;
+    }
+
+    60%{
+        transform:translateX(-5px) scale(1.02);
+        opacity:1;
+    }
+
+    100%{
+        transform:translateX(0) scale(1);
+        opacity:1;
+    }
+
+}
+
+.card-container{
+    display:grid;
+    grid-template-columns:repeat(4,minmax(200px,230px));
+    justify-content:center;
+    gap:20px;
+    padding:90px 20px 30px;
+}
+
+.movie-card{
+    width:100%;
+    height:410px;
+    background:white;
+    border:1px solid #ddd;
+    border-radius:16px;
+    overflow:hidden;
+    box-shadow:0 4px 10px rgba(0,0,0,.08);
+    opacity:0;
+    animation:showCard .5s ease forwards;
+    transition:.3s ease;
+}
+
+.movie-card:hover{
+    transform:translateY(-10px) scale(1.04);
+    box-shadow:0 12px 24px rgba(0,0,0,.25);
+}
+
+.movie-image{
+    width:100%;
+    height:300px;
+    overflow:hidden;
+}
+
+.movie-image img{
+    width:100%;
+    height:300px;
+    object-fit:cover;
+    display:block;
+    transition:transform .4s ease;
+}
+
+.movie-card:hover .movie-image img{
+    transform:scale(1.12);
+}
+
+.movie-info{
+    height:110px;
+    padding:12px 14px;
+    display:flex;
+    flex-direction:column;
+}
+
+.movie-title{
+    height:38px;
+    font-size:16px;
+    font-weight:bold;
+    margin-bottom:5px;
+    overflow:hidden;
+}
+
+.movie-details{
+    height:20px;
+    color:#555;
+    font-size:14px;
+    margin-bottom:10px;
+}
+
+.book-btn{
+    width:70%;
+    margin:auto auto 0;
+    display:block;
+    padding:9px;
+    border:none;
+    border-radius:8px;
+    background:black;
+    color:white;
+    cursor:pointer;
+    transition:.25s ease;
+}
+
+.book-btn:hover{
+    background:#222;
+    transform:scale(1.1);
+}
+
+@keyframes showCard{
+
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+.movie-card:nth-child(1){animation-delay:.1s;}
+.movie-card:nth-child(2){animation-delay:.2s;}
+.movie-card:nth-child(3){animation-delay:.3s;}
+.movie-card:nth-child(4){animation-delay:.4s;}
+.movie-card:nth-child(5){animation-delay:.5s;}
+.movie-card:nth-child(6){animation-delay:.6s;}
+.movie-card:nth-child(7){animation-delay:.7s;}
+.movie-card:nth-child(8){animation-delay:.8s;}
+
+@media(max-width:1100px){
+
+    .nav-links{
+        gap:0;
+    }
+
+    .nav-links a{
+        padding:10px 9px;
+        font-size:13px;
+    }
+
+    .location{
+        width:170px;
+    }
+
+    .card-container{
+        grid-template-columns:repeat(3,minmax(200px,230px));
+    }
+
+}
+
+@media(max-width:850px){
+
+    .location{
+        width:150px;
+    }
+
+    .nav-links a{
+        padding:9px 6px;
+        font-size:12px;
+    }
+
+    .card-container{
+        grid-template-columns:repeat(2,minmax(200px,230px));
+    }
+
+}
+
+@media(max-width:650px){
+
+    .navbar{
+        height:auto;
+        min-height:75px;
+        padding:12px 15px;
+        flex-wrap:wrap;
+    }
+
+    .logo{
+        width:110px;
+    }
+
+    .logo-name{
+        font-size:27px;
+    }
+
+    .location{
+        width:auto;
+        margin-left:auto;
+    }
+
+    .nav-links{
+        order:3;
+        width:100%;
+        overflow-x:auto;
+        padding-top:10px;
+        padding-bottom:3px;
+        scrollbar-width:none;
+    }
+
+    .nav-links::-webkit-scrollbar{
+        display:none;
+    }
+
+    .nav-links a{
+        font-size:13px;
+        padding:9px 12px;
+    }
+
+    .search{
+        width:35px;
+    }
+
+    .profile{
+        width:38px;
+        height:38px;
+    }
+
+    .booking-tag{
+        top:100px;
+        right:10px;
+    }
+
+    .card-container{
+        grid-template-columns:repeat(2,1fr);
+        padding:75px 15px 25px;
+        gap:15px;
+    }
+
+    .movie-card{
+        height:380px;
+    }
+
+    .movie-image,
+    .movie-image img{
+        height:270px;
+    }
+
+    .movie-info{
+        height:110px;
+    }
+
+}
+
+@media(max-width:460px){
+
+    .location-details{
+        display:none;
+    }
+
+    .location{
+        display: none;
+    }
+
+    .card-container{
+        grid-template-columns:1fr;
+        padding-left:20px;
+        padding-right:20px;
+    }
+
+    .movie-card{
+        max-width:300px;
+        margin:auto;
+    }
+
+    .booking-tag{
+        font-size:12px;
+        padding:8px 14px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+  
+
+<nav class="navbar">
+
+    <div class="logo">
+
+        <div class="logo-name">
+            district
+        </div>
+
+        <div class="logo-text">
+            BY ZOMATO
+        </div>
+
+    </div>
+
+    <div class="location">
+
+        <div class="location-icon">
+            ♧
+        </div>
+
+        <div class="location-details">
+
+            <div class="city">
+                Gurugram
+            </div>
+
+            <div class="state">
+                Haryana
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="nav-links">
+
+        <a href="#" class="active">For you</a>
+        <a href="#">Dining</a>
+        <a href="#">Movies</a>
+        <a href="#">Events</a>
+        <a href="#">Comedy</a>
+        <a href="#">Stores</a>
+        <a href="#">Activities</a>
+        <a href="#">Play</a>
+
+    </div>
+
+    <div class="search">
+        <div class="search-icon"></div>
+    </div>
+
+    <div class="profile">
+        <div class="profile-icon"></div>
+    </div>
+
+</nav>
+
+<div class="booking-tag">
+    Booking Confirmed ✓
+</div>
+
+<div class="card-container">
+
+    <div class="movie-card">
+
+        <div class="movie-image">
+            <img src="https://cdn.district.in/movies-assets/images/cinema/Hanuman-Ansh-3199a900-6975-11f1-a51b-91d242246b61.jpg">
+        </div>
+
+        <div class="movie-info">
+
+            <div class="movie-title">
+                Hanuman Ansh
+            </div>
+
+            <div class="movie-details">
+                ⭐ 8.5 | U | Hindi
+            </div>
+
+            <button class="book-btn">
+                Book Now
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="movie-card">
+
+        <div class="movie-image">
+            <img src="https://cdn.district.in/movies-assets/images/cinema/_Poster-d0d78f60-961a-11f1-8483-eb84b060bac3.jpg">
+        </div>
+
+        <div class="movie-info">
+
+            <div class="movie-title">
+                Mirzapur: The Movie
+            </div>
+
+            <div class="movie-details">
+                ⭐ 8.2 | A | Hindi
+            </div>
+
+            <button class="book-btn">
+                Book Now
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="movie-card">
+
+        <div class="movie-image">
+            <img src="https://cdn.district.in/movies-assets/images/cinema/AW_Poster-18591030-9548-11f1-b29d-8985d3d6c644.jpg">
+        </div>
+
+        <div class="movie-info">
+
+            <div class="movie-title">
+                Awarapan 2
+            </div>
+
+            <div class="movie-details">
+                ⭐ 7.9 | UA16+ | Hindi
+            </div>
+
+            <button class="book-btn">
+                Book Now
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="movie-card">
+
+        <div class="movie-image">
+            <img src="https://cdn.district.in/events/cd-media/image/upload/v1772022739/empkmn8zlqpfo1xvc2ex.png">
+        </div>
+
+        <div class="movie-info">
+
+            <div class="movie-title">
+                Smash | Aria Mall - Gurugram
+            </div>
+
+            <div class="movie-details">
+                ⭐ 4.5 | ₹300 onwards
+            </div>
+
+            <button class="book-btn">
+                Book Now
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="movie-card">
+
+        <div class="movie-image">
+            <img src="https://cdn.district.in/events/cd-media/image/upload/v1769688166/utjl99stlcisbhb3zfxt.png">
+        </div>
+
+        <div class="movie-info">
+
+            <div class="movie-title">
+                Iskate by Roseate
+            </div>
+
+            <div class="movie-details">
+                ⭐ 4.3 | ₹200 onwards
+            </div>
+
+            <button class="book-btn">
+                Book Now
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="movie-card">
+
+        <div class="movie-image">
+            <img src="https://cdn.district.in/events/cd-media/image/upload/v1762156768/da4rngxll673gjcyudzy.jpg">
+        </div>
+
+        <div class="movie-info">
+
+            <div class="movie-title">
+                The Game Palacio
+            </div>
+
+            <div class="movie-details">
+                ⭐ 4.6 | ₹200 onwards
+            </div>
+
+            <button class="book-btn">
+                Book Now
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="movie-card">
+
+        <div class="movie-image">
+            <img src="https://cdn.district.in/events/cd-media/image/upload/v1771999200/t1xf8f9ciyzvemtxk4xl.png">
+        </div>
+
+        <div class="movie-info">
+
+            <div class="movie-title">
+                F9 Go Karting
+            </div>
+
+            <div class="movie-details">
+                ⭐ 4.4 | ₹250 onwards
+            </div>
+
+            <button class="book-btn">
+                Book Now
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="movie-card">
+
+        <div class="movie-image">
+            <img src="https://cdn.district.in/events/cd-media/image/upload/v1776419000/g2baaf1hpd6uh5pimjos.jpg">
+        </div>
+
+        <div class="movie-info">
+
+            <div class="movie-title">
+                Timezone
+            </div>
+
+            <div class="movie-details">
+                ⭐ 4.2 | ₹250 onwards
+            </div>
+
+            <button class="book-btn">
+                Book Now
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
+
+
+
