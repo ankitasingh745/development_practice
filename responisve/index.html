@@ -1,111 +1,688 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>University portal</title>
+    <title>District</title>
+
     <style>
-       *{
-        box-sizing: border-box;
-       }
-       body{
-        margin:0;
-        font-family: arial;
 
-       }
-       header{
-        position:fixed;
-        top:0;
-        width:100%;
-        height: 60px;
-        background-color: #333;
-        color: rgb(241, 239, 235);
-        display:flex;
-        align-items: center;
-        padding: 0 15px;
-       }
-       .menu{
-        font-size: 28px;
-        cursor:pointer;
-       }
-       .logo{
-        position: absolute;
-        left:50%;
-        transform: translateX(-50%);     
-        font-weight: bold;
-        font-size: 28px;
-       }
-       nav{
-        margin-left: auto;
-        display: flex;
-        gap:20px;
-       }
-       nav a{
-        color: wheat;
-        text-decoration: none;
-       }
-       #menu{
-        display:none;
-       }
-       aside{
-        position: fixed;
-        top:60px;
-        left:-220px;
-        width:220px;
-        height:100%;
-        background:#333;
-        padding:20px;
-        transition:.4s;
-
-
-       }
-
-       aside a{
-        color: aliceblue;
-        display: block;
-
-       }
-       #menu:checked~aside{
-        left:0;
-
-       }
-       main{
-        padding: 100px 15px;
-       }
-       @media (width:600px) {
-        nav{
-        display: none ;
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
-        aside{
-            width:100%;
-            left:-100%;
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f8f7ff;
         }
-       
-       }
+
+        /* NAVBAR */
+
+        .navbar {
+            height: 87px;
+            width: 100%;
+            background-color: white;
+            display: flex;
+            align-items: center;
+            padding: 0 22px;
+            border-bottom: 1px solid #eeeeee;
+            animation: navbarSlide 0.7s ease;
+        }
+
+        .logo {
+            width: 124px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            animation: logoAnimation 0.8s ease;
+        }
+
+        .logo-name {
+            font-size: 32px;
+            font-weight: 900;
+            letter-spacing: -2px;
+            line-height: 28px;
+            color: #111820;
+            transition: 0.3s ease;
+        }
+
+        .logo-text {
+            font-size: 8px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-left: 35px;
+            margin-top: 4px;
+            color: #111820;
+        }
+
+        .logo:hover .logo-name {
+            transform: scale(1.05);
+        }
+
+        .location {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 205px;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        .location:hover {
+            transform: translateY(-2px);
+        }
+
+        .location-icon {
+            font-size: 25px;
+            color: #6246e5;
+            transition: 0.3s ease;
+        }
+
+        .location:hover .location-icon {
+            transform: scale(1.2) rotate(-10deg);
+        }
+
+        .location-details {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .city {
+            font-size: 16px;
+            font-weight: bold;
+            color: #202020;
+        }
+
+        .state {
+            font-size: 13px;
+            color: #666;
+            margin-top: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            flex: 1;
+        }
+
+        .nav-links a {
+            position: relative;
+            text-decoration: none;
+            color: #222;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 11px 17px;
+            border-radius: 25px;
+            white-space: nowrap;
+            transition: color 0.3s ease,
+                        background-color 0.3s ease,
+                        transform 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #6246e5;
+            background-color: #f5f1ff;
+            transform: translateY(-2px);
+        }
+
+        .nav-links .active {
+            background-color: #eee8ff;
+            color: #351c75;
+            font-weight: 600;
+        }
+
+        .nav-links .active::after {
+            display: none;
+        }
+
+        .nav-links .active:hover {
+            background-color: #e4dcff;
+            transform: scale(1.05);
+        }
+
+        .search {
+            width: 45px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-left: 5px;
+            cursor: pointer;
+        }
+
+        .search-icon {
+            width: 19px;
+            height: 19px;
+            border: 2px solid #6246e5;
+            border-radius: 50%;
+            position: relative;
+            transition: 0.3s ease;
+        }
+
+        .search-icon::after {
+            content: "";
+            position: absolute;
+            width: 8px;
+            height: 2px;
+            background-color: #6246e5;
+            right: -6px;
+            bottom: -3px;
+            transform: rotate(45deg);
+            transition: 0.3s ease;
+        }
+
+        .search:hover .search-icon {
+            transform: scale(1.2) rotate(15deg);
+        }
+
+        .profile {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background-color: #dfe1e6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-left: 8px;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        .profile:hover {
+            transform: scale(1.1);
+            background-color: #cfd1d8;
+        }
+
+        .profile-icon {
+            width: 17px;
+            height: 17px;
+            border: 1.5px solid white;
+            border-radius: 50%;
+            position: relative;
+        }
+
+        .profile-icon::before {
+            content: "";
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            border: 1px solid white;
+            border-radius: 50%;
+            top: 2px;
+            left: 4px;
+        }
+
+        .profile-icon::after {
+            content: "";
+            position: absolute;
+            width: 9px;
+            height: 5px;
+            border: 1px solid white;
+            border-radius: 8px 8px 0 0;
+            bottom: 1px;
+            left: 2px;
+        }
+
+        @keyframes navbarSlide {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes logoAnimation {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        .booking-tag {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background-color: #16a34a;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+            z-index: 10;
+            animation: slideIn 1s ease forwards;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(30px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* MOVIES AND EVENTS */
+
+        .card-container {
+            background-color: aliceblue;
+            padding: 30px 50px;
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: stretch;
+            flex-wrap: wrap;
+        }
+
+        .book-btn {
+            width: 50%;
+            padding: 7px;
+            background-color: black;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            cursor: pointer;
+            transition: transform 0.2s ease,
+                        background-color 0.2s ease;
+        }
+
+        .book-btn:hover {
+            transform: scale(1.05);
+            background-color: #333;
+        }
+
+        .book-btn:active {
+            transform: scale(0.95);
+        }
+
+        .movie-card {
+            width: 230px;
+            border: 1px solid #ddd;
+            background-color: white;
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+            opacity: 0;
+            animation: cardAnimation 1s ease forwards;
+            transition: transform 0.2s ease;
+        }
+
+        .movie-card:hover {
+            transform: scale(1.05);
+        }
+
+        .movie-image {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .movie-image img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+
+        .movie-image:hover img {
+            transform: scale(1.1);
+        }
+
+        .movie-info {
+            padding: 14px 12px;
+        }
+
+        .movie-title {
+            font-weight: 600;
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .movie-details {
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 10px;
+        }
+
+        @keyframes cardAnimation {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .movie-card:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .movie-card:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .movie-card:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        .movie-card:nth-child(4) {
+            animation-delay: 0.4s;
+        }
+
+        .section-title {
+            font-size: 24px;
+            padding: 25px 50px 0;
+            background-color: aliceblue;
+        }
+
     </style>
 </head>
+
 <body>
-    <header>
-        <label for="menu" class="menu">=</label>
-        <div class="logo">University Portal</div>
-        <nav>
-            <a href="#">h</a>
-            <a href="#">h</a>
-            <a href="#">h</a>
 
-        </nav>
-    </header>
-    <input type="checkbox" id="menu">
-    <aside>
-         <a href="#">h</a>
-            <a href="#">h</a>
-            <a href="#">h</a>
-
-    </aside>
-    <main>
-        <h2>Welcome to Dashboard</h2>
-        <p>ewfiuebvrebrevbdfkvgfbngfbnjbgdkjntnbdfibhoibhtrvgrebtrgtroihgtrhtrhgtgvdb</p>
-    </main>
     
+
+    <nav class="navbar">
+
+        <div class="logo">
+            <div class="logo-name">
+                district
+            </div>
+
+            <div class="logo-text">
+                BY ZOMATO
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="location">
+
+            <div class="location-icon">
+                ♧
+            </div>
+
+            <div class="location-details">
+
+                <div class="city">
+                    Gurugram
+                </div>
+
+                <div class="state">
+                    Haryana
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="nav-links">
+
+            <a href="#" class="active">For you</a>
+            <a href="#">Dining</a>
+            <a href="#">Movies</a>
+            <a href="#">Events</a>
+            <a href="#">Comedy</a>
+            <a href="#">Stores</a>
+            <a href="#">Activities</a>
+            <a href="#">Play</a>
+
+        </div>
+
+        <div class="search">
+            <div class="search-icon"></div>
+        </div>
+
+        <div class="profile">
+            <div class="profile-icon"></div>
+        </div>
+
+    </nav>
+
+    <div class="booking-tag">
+        Booking Confirmed ✓
+    </div>
+ 
+    <h2 class="section-title">Movies</h2>
+    
+
+    <div class="card-container">
+
+        <div class="movie-card">
+
+            <div class="movie-image">
+                <img src="https://cdn.district.in/movies-assets/images/cinema/Hanuman-Ansh-3199a900-6975-11f1-a51b-91d242246b61.jpg">
+            </div>
+
+            <div class="movie-info">
+
+                <div class="movie-title">
+                    Hanuman Ansh
+                </div>
+
+                <div class="movie-details">
+                    U | Hindi
+                </div>
+
+                <button class="book-btn" onclick="bookMovie('Hanuman Ansh')">
+                    Book Now
+                </button>
+
+            </div>
+
+        </div>
+        <div class="movie-card">
+
+            <div class="movie-image">
+                <img src="https://cdn.district.in/movies-assets/images/cinema/_Poster-d0d78f60-961a-11f1-8483-eb84b060bac3.jpg">
+            </div>
+
+            <div class="movie-info">
+
+                <div class="movie-title">
+                    Mirzapur: The Movie
+                </div>
+
+                <div class="movie-details">
+                    A | Hindi
+                </div>
+
+                <button class="book-btn" onclick="bookMovie('Mirzapur: The Movie')">
+                    Book Now
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- Toxic -->
+
+        <div class="movie-card">
+
+            <div class="movie-image">
+                <img src="https://cdn.district.in/movies-assets/images/cinema/toxiv%3Dc-8340c900-9c6f-11f1-97d4-73a32236137e.jpg">
+            </div>
+
+            <div class="movie-info">
+
+                <div class="movie-title">
+                    Toxic: A Fairy Tale
+                </div>
+
+                <div class="movie-details">
+                    A | Hindi and 1 more
+                </div>
+
+                <button class="book-btn" onclick="bookMovie('Toxic')">
+                    Book Now
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- Awarapan 2 -->
+
+        <div class="movie-card">
+
+            <div class="movie-image">
+                <img src="https://cdn.district.in/movies-assets/images/cinema/AW_Poster-18591030-9548-11f1-b29d-8985d3d6c644.jpg">
+            </div>
+
+            <div class="movie-info">
+
+                <div class="movie-title">
+                    Awarapan 2
+                </div>
+
+                <div class="movie-details">
+                    UA16+ | Hindi
+                </div>
+
+                <button class="book-btn" onclick="bookMovie('Awarapan 2')">
+                    Book Now
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- EVENTS SECTION -->
+
+    <h2 class="section-title">Events</h2>
+
+    <div class="card-container">
+
+        <!-- Smash -->
+
+        <div class="movie-card">
+
+            <div class="movie-image">
+                <img src="https://cdn.district.in/events/cd-media/image/upload/v1772022739/empkmn8zlqpfo1xvc2ex.png">
+            </div>
+
+            <div class="movie-info">
+
+                <div class="movie-title">
+                    Smash | Aria Mall
+                </div>
+
+                <div class="movie-details">
+                    $300 onwards
+                </div>
+
+                <button class="book-btn" onclick="bookMovie('Smash')">
+                    Book Now
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- Iskate -->
+
+        <div class="movie-card">
+
+            <div class="movie-image">
+                <img src="https://cdn.district.in/events/cd-media/image/upload/v1769688166/utjl99stlcisbhb3zfxt.png">
+            </div>
+
+            <div class="movie-info">
+
+                <div class="movie-title">
+                    Iskate by rosaete
+                </div>
+
+                <div class="movie-details">
+                    $200 onwards
+                </div>
+
+                <button class="book-btn" onclick="bookMovie('Iskate by rosaete')">
+                    Book Now
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- The Game Palacio -->
+
+        <div class="movie-card">
+
+            <div class="movie-image">
+                <img src="https://cdn.district.in/events/cd-media/image/upload/v1762156768/da4rngxll673gjcyudzy.jpg">
+            </div>
+
+            <div class="movie-info">
+
+                <div class="movie-title">
+                    The Game Palacio
+                </div>
+
+                <div class="movie-details">
+                    $200 onwards
+                </div>
+
+                <button class="book-btn" onclick="bookMovie('The Game Palacio')">
+                    Book Now
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- F9 Go Carting -->
+
+        <div class="movie-card">
+
+            <div class="movie-image">
+                <img src="https://cdn.district.in/events/cd-media/image/upload/v1771999200/t1xf8f9ciyzvemtxk4xl.png">
+            </div>
+
+            <div class="movie-info">
+
+                <div class="movie-title">
+                    F9 Go Carting
+                </div>
+
+                <div class="movie-details">
+                    $250 onwards
+                </div>
+
+                <button class="book-btn" onclick="bookMovie('F9 Go Carting')">
+                    Book Now
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
 </body>
 </html>

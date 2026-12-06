@@ -1,4 +1,4 @@
-function verifyPayment(transactionId){
+/*function verifyPayment(transactionId){
     if(transactionId===undefined){
         console.log("payment failed")
         return;
@@ -32,9 +32,26 @@ function verifyPayment(transactionId){
 
     console.log("transactionId", transactionId);
     console.log("Payment successful");
-};
+};*/
+ 
+//callback functions
+
+function calc(num1,num2,callback){
+    return callback
+}
+    function add(num1,num2){
+        return num1+num2;
+        
+    }
 
 
+console.log(calc(2,4,add))
+
+//map func iterate in array and return 
+const oddNumber=Number.filter((nums)=>nums%2!=0)
+
+
+/*
 const shoppingCart = {
     customerName: "Rahul",
     items: [
@@ -96,4 +113,4 @@ function displayCheckoutSummary(cart) {
     console.log("Final Bill:", bill);
 }
 
-displayCheckoutSummary(shoppingCart);
+displayCheckoutSummary(shoppingCart);*/
